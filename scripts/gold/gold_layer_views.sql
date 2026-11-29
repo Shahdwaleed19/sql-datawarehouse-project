@@ -72,9 +72,9 @@ GO
 
 CREATE VIEW gold.dim_products AS
 SELECT
-	ROW_NUMBER() OVER (ORDER BY pi.prd_start_dt, pi.prd_key) AS product_key ,
+	ROW_NUMBER() OVER (ORDER BY pi.prd_start_dt, pi.prd_key) AS product_number ,
 	pi.prd_id AS product_id,
-	pi.prd_key AS product_number,
+	pi.prd_key AS product_key,
 	pi.prd_nm AS product_name,
 	pi.cat_id AS category_id,
 	pc.cat AS category,
@@ -103,7 +103,7 @@ GO
 CREATE VIEW gold.fact_sales AS 
 SELECT
 	sd.sls_ord_num AS order_number,
-	pi.prd_key AS product_number,
+	pi.prd_key AS product_key,
 	ci.cst_id AS customer_id,
 	sd.sls_sales AS sales_amount,
 	sd.sls_quant AS quantity,
